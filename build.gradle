@@ -1,0 +1,49 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'cylon.net'
+version = '1.0.0'
+sourceCompatibility = '11'
+targetCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // ZXing para generación de QR (api para que sea transitiva)
+    api 'com.google.zxing:core:3.5.1'
+    api 'com.google.zxing:javase:3.5.1'
+
+    // SLF4J para logging (opcional)
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+
+    // Test dependencies
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.2'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+
+            pom {
+                name = 'Cylon Utility'
+                description = 'Utilidades comunes: cifrado, QR, ZIP'
+                url = 'https://cylon.net'
+            }
+        }
+    }
+}
+
